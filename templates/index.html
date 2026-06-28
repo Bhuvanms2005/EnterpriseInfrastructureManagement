@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+	<title>Enterprise Monitoring Dashboard</title>
+	<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+	 <meta http-equiv="refresh" content="5">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Enterprise Infrastructure Monitoring Platform</h1>
+
+    <div class="info">
+        <p><strong>Hostname:</strong> {{ data[1] }}</p>
+        <p><strong>Last Updated:</strong> {{ data[0] }}</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>CPU Usage</h2>
+            <h1>{{ data[2] }}%</h1>
+	    <p style="color: {{ cpu_color }};">{{ cpu_status }}</p>
+        </div>
+
+        <div class="card">
+            <h2>RAM Usage</h2>
+            <h1>{{ data[3] }}%</h1>
+            <p style="color: {{ ram_color }};">{{ ram_status }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Disk Usage</h2>
+            <h1>{{ data[4] }}%</h1>
+	    <p style="color: {{ disk_color }};">{{ disk_status }}</p>
+        </div>
+
+    </div>
+<h2>Overall System Health</h2>
+
+<h1 style="color: {{ overall_color }};">
+    {{ overall_status }}
+</h1>
+
+</div>
+
+</body>
+</html>
+
